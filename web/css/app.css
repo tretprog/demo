@@ -1,0 +1,83 @@
+/* Дополнения к style.css: меню на телефоне, сообщения, формы Yii, админка */
+
+.burger { display: inline-flex; padding: var(--space-xs); color: var(--color-primary); }
+
+@media (min-width: 768px) {
+  .burger { display: none; }
+}
+
+@media (max-width: 767.98px) {
+  .header .container { padding-inline: var(--space-md); }
+  .header-inner { gap: var(--space-sm); }
+  .nav.is-open {
+    display: flex;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border-bottom-width: 1px;
+  }
+}
+
+.page { min-height: 100vh; }
+
+.flashes { padding-top: var(--space-md); }
+.flash {
+  display: flex;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  background: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+}
+.flash + .flash { margin-top: var(--space-sm); }
+.flash-error { background: #ffdad6; color: #93000a; }
+
+.field .error-message:empty { display: none; }
+.field.has-error .input { border-color: var(--color-error); }
+
+.badge {
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  background: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Админка ---------- */
+.admin { display: flex; flex-direction: column; gap: var(--space-md); padding-block: var(--space-xl); }
+.admin > div { display: flex; flex-direction: column; gap: var(--space-md); }
+.admin .admin-menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.admin-link { padding: var(--space-lg); }
+.admin-link:hover { background: var(--color-secondary-container); }
+
+.breadcrumb { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; font-size: 12px; }
+.breadcrumb li + li::before { content: "/"; margin-right: var(--space-sm); }
+.breadcrumb a { color: var(--color-primary); }
+
+.admin .table-scroll { display: block; overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; background: var(--color-surface-lowest); font-size: 14px; }
+.table th, .table td { padding: 10px 12px; border-width: 1px; text-align: left; vertical-align: top; }
+.table th a { color: var(--color-primary); }
+.table svg { color: var(--color-primary); }
+.table input, .table select { width: 100%; min-width: 60px; padding: 6px 8px; border-width: 1px; border-radius: 6px; background: #fff; }
+.summary { margin-bottom: var(--space-sm); font-size: 14px; }
+.not-set { color: #c55; font-style: italic; }
+.pagination { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: var(--space-md) 0 0; padding: 0; list-style: none; }
+.pagination a, .pagination span { display: block; padding: 6px 12px; border-width: 1px; border-radius: 8px; }
+.pagination .active a { background: var(--color-primary); color: var(--color-on-primary); }
+
+.admin-form { max-width: 32rem; }
+.admin-form .form-group { display: flex; flex-direction: column; gap: var(--space-xs); margin-bottom: var(--space-md); }
+.admin-form .control-label { font-size: 14px; font-weight: 600; }
+.admin-form .form-control { width: 100%; padding: 10px var(--space-md); border-width: 1px; border-radius: var(--radius-md); background: #fff; font: inherit; }
+.admin-form .help-block, .admin-form .hint-block { font-size: 12px; }
+.admin-form .has-error .help-block { color: var(--color-error); }
+
+.hero-image { object-position: 72% center; }
